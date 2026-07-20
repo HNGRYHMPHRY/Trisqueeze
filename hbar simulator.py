@@ -3,10 +3,7 @@
 from qutip import *
 import matplotlib as mpl
 import matplotlib.pyplot as bplot
-bplot.rcParams["savefig.directory"] = "C:/Users/lhdre/Desktop/"
-import matplotlib.patches as mpatches
 import numpy as np
-from tqdm import tqdm
 from scipy.ndimage import gaussian_filter
 
 centi = 1/2.54
