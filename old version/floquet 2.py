@@ -23,7 +23,7 @@ def findphim(beta,ext):
     return phi[np.argmin(thig)]
 
 beta = 0.1
-phiextdc = 0.353*pi2
+phiextdc = 0.418*pi2
 phim = findphim(beta,phiextdc)
 
 e2dc = beta*np.cos(phim)+1/3.0*np.cos((phiextdc-phim)/3)
@@ -86,8 +86,8 @@ def shirley(h0,h1):
 
 # shirley method, produces appendix fig.S5
 h0 = om*ad*a+Ej/6*e3dc*phi*phi*phi
-sweep_n = 10
-pac_sweep = np.linspace(0,0.2,sweep_n)*pi2
+sweep_n = 80
+pac_sweep = np.linspace(0.020,0.100,sweep_n)*pi2
 en_sweep = np.zeros((sweep_n,N))
 first2lvls = np.zeros((2,sweep_n))
 en2 = np.zeros((2,sweep_n))
@@ -113,26 +113,26 @@ splot.tight_layout()
 splot.show()
 
 
-# theoretical state using 2nd pertubation (appendix fig.S4a&b)
-f036 = basis(N,0)+basis(N,3)*np.sqrt(6)*(Ej/6*e3ac*pac*phi0**3)/-3/dq+basis(N,6)*2*np.sqrt(5)*(Ej/6*e3ac*pac*phi0**3)**2/3/dq/dq
-f036 = f036.unit()
-fig,ax = splot.subplots(1,2)
-plot_wigner_fock_distribution(f036,fig=fig,axes=ax)
-splot.show()
+# # theoretical state using 2nd pertubation (appendix fig.S4a&b)
+# f036 = basis(N,0)+basis(N,3)*np.sqrt(6)*(Ej/6*e3ac*pac*phi0**3)/-3/dq+basis(N,6)*2*np.sqrt(5)*(Ej/6*e3ac*pac*phi0**3)**2/3/dq/dq
+# f036 = f036.unit()
+# fig,ax = splot.subplots(1,2)
+# plot_wigner_fock_distribution(f036,fig=fig,axes=ax)
+# splot.show()
 
 
 
-# find closest ideal state (appendix fig.S4a)
-ctest = np.linspace(0,0.2,100)
-ftest = np.linspace(0,0.2,100)*0
-for ii,ccc in enumerate(ctest):
-    tristate = (ccc*(ad*ad*ad-a*a*a)).expm()*fock(N,0)
-    ftest[ii] = fidelity(f036,tristate)
-cloc = np.argmax(ftest)
-closest_state = (ctest[cloc]*(ad*ad*ad-a*a*a)).expm()*fock(N,0)
-fig,ax = splot.subplots(1,2)
-plot_wigner_fock_distribution(closest_state,fig=fig,axes=ax)
-splot.show()
+# # find closest ideal state (appendix fig.S4a)
+# ctest = np.linspace(0,0.2,100)
+# ftest = np.linspace(0,0.2,100)*0
+# for ii,ccc in enumerate(ctest):
+#     tristate = (ccc*(ad*ad*ad-a*a*a)).expm()*fock(N,0)
+#     ftest[ii] = fidelity(f036,tristate)
+# cloc = np.argmax(ftest)
+# closest_state = (ctest[cloc]*(ad*ad*ad-a*a*a)).expm()*fock(N,0)
+# fig,ax = splot.subplots(1,2)
+# plot_wigner_fock_distribution(closest_state,fig=fig,axes=ax)
+# splot.show()
 
 
 

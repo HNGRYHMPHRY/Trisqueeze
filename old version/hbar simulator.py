@@ -18,7 +18,7 @@ def findphim(beta,ext):
     return phi[np.argmin(thig)]
 
 beta = 0.1 #snail asymmetry factor
-phiextdc = 0.353*pi2 #snail flux bias
+phiextdc = 0.355*pi2 #snail flux bias
 phim = findphim(beta,phiextdc)
 
 e2dc = beta*np.cos(phim)+1/3.0*np.cos((phiextdc-phim)/3)
@@ -34,6 +34,7 @@ omc = 6501.4*pi2 #hbar center freq
 dq = om-omc
 gg = 0.35*pi2 #snail hbar coupling
 xi = gg*gg/dq
+print(xi/pi2)
 se = gg/dq
 pac = 0.100*pi2 #flux drive amplitude
 
@@ -84,8 +85,8 @@ nedg = 0.05
 n_edgelength = int(nedg/dt)
 flter = gaussian_filter(flter,sigma=n_edgelength,mode='nearest')
 
-
-phiextac = flter*pac*np.cos(3*omc*timelist)
+# phiextac = flter*pac*np.cos(3*(omc)*timelist)
+phiextac = flter*pac*np.cos(3*(omc-xi)*timelist)
 e3t = -beta*np.sin(phim)+1/9.0*np.sin((phiextdc+phiextac-phim)/3)
 e4t = -beta*np.cos(phim)-np.cos((phiextdc+phiextac-phim)/3)/27
 
@@ -97,11 +98,11 @@ Ham = [om*ad*a+omc*cd*c-gg*(ad-a)*(cd-c),[phi*phi*phi,e3t*Ej/6],[phi*phi,e2ac*ph
 
 
 
-# # new simulation come here
-# out = mesolve(Ham,r0,timelist,[],[],progress_bar=True,options=Options(store_states=True))
-# # qsave(out,'E:/%.1f detune %.3f phi %.2f time %.2f ramp %.3f pac'%(-dq/pi2,phiextdc/pi2,T,nedg,pac/pi2)) #save simulation data for further use
-# sim_res = out.states
-# sim_time = out.times
+# new simulation come here
+out = mesolve(Ham,r0,timelist,[],[],progress_bar=True,options=Options(store_states=True))
+# qsave(out,'E:/%.1f detune %.3f phi %.2f time %.2f ramp %.3f pac'%(-dq/pi2,phiextdc/pi2,T,nedg,pac/pi2)) #save simulation data for further use
+sim_res = out.states
+sim_time = out.times
 
 
 
@@ -162,10 +163,10 @@ Ham = [om*ad*a+omc*cd*c-gg*(ad-a)*(cd-c),[phi*phi*phi,e3t*Ej/6],[phi*phi,e2ac*ph
 
 
 
-# reuse data come here
-load_data = qload('E:/1.0 detune 0.353 phi 0.50 time 0.05 ramp 0.100 pac')
-sim_res = load_data.states
-sim_time = load_data.times
+# # reuse data come here
+# load_data = qload('E:/1.0 detune 0.353 phi 0.50 time 0.05 ramp 0.100 pac')
+# sim_res = load_data.states
+# sim_time = load_data.times
 # do not comment
 read_points = len(sim_time)
 print('read time(us)',sim_time[-1])
